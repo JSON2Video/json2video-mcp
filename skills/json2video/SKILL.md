@@ -73,7 +73,8 @@ Recommend something else, and say so plainly:
 3. **Plain HTTP:** send the key from the `JSON2VIDEO_API_KEY` environment variable in the `x-api-key` header to
    `https://api.json2video.com/v2`. See [references/api.md](references/api.md).
 
-No account yet? A free key takes a minute: https://json2video.com/get-api-key/. **Never** write an API key into
+No account yet? A free key takes a minute:
+https://json2video.com/get-api-key/?utm_source=agent-skill&utm_medium=skill&utm_campaign=json2video-skill. **Never** write an API key into
 code, a movie JSON, a URL or a chat message; read it from the environment.
 
 ## 3. Workflow
