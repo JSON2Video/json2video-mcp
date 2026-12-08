@@ -9,7 +9,7 @@
     {
       "name": "json2video",
       "source": "./",
-      "description": "Video API for automated video production at scale: templates, AI voiceovers, subtitles, AI images."
+      "description": "Video API for automated video production at scale: templates, AI voiceovers, subtitles, AI images, plus the JSON2Video agent skill."
     }
   ]
 }

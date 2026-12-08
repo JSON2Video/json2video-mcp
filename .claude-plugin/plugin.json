@@ -1,8 +1,8 @@
 {
   "name": "json2video",
   "displayName": "JSON2Video",
-  "version": "1.1.7",
-  "description": "Video API for automated video production at scale. Render videos from templates with AI voiceovers, subtitles and AI images, check render status, manage templates and media.",
+  "version": "1.1.8",
+  "description": "Video API for automated video production at scale. Render videos from templates with AI voiceovers, subtitles and AI images, check render status, manage templates and media. Includes the JSON2Video agent skill.",
   "author": {
     "name": "JSON2Video",
     "url": "https://json2video.com"

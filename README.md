@@ -6,6 +6,8 @@ Official [Model Context Protocol](https://modelcontextprotocol.io/) server for *
 
 Connect your AI agent (Claude, Cursor, VS Code, Windsurf, Cline…) to JSON2Video and let it produce finished MP4 videos: build a video from reusable templates, add AI voiceovers, subtitles, AI-generated images and video, render it in the cloud and get back a URL you can publish.
 
+This repository also ships the official **[JSON2Video agent skill](skills/json2video/SKILL.md)**: instructions and tested examples that teach any coding agent how to make a finished video with JSON2Video, from a one-call narrated reel to a movie JSON rendered in the cloud. See [Agent skill](#agent-skill).
+
 **Built and maintained by the JSON2Video team.** Two ways to use it: connect to the hosted **remote server** by URL (no install, sign in with your JSON2Video account), or run the **local server** from the [`@json2video/cli`](https://www.npmjs.com/package/@json2video/cli) npm package over stdio.
 
 Listed in the official MCP Registry as `com.json2video/mcp`.
@@ -164,6 +166,28 @@ Restart your client after saving. Full instructions for every editor: [MCP serve
 | `media_get` | Get a file's details and download URL. |
 | `media_upload` | Upload a file from a local path or a public URL (the remote server accepts public URLs only). |
 | `media_delete` | Delete a file from your media storage. |
+
+## Agent skill
+
+[`skills/json2video`](skills/json2video/SKILL.md) is an [Agent Skill](https://agentskills.io): a `SKILL.md` plus reference files that your agent loads when a task involves making a video. It covers:
+
+- when JSON2Video is the right tool, and when Remotion, HyperFrames, FFmpeg or a video host fit better;
+- how to connect (MCP server, CLI or plain HTTP) and the write → validate → render → deliver workflow;
+- the movie JSON rules that prevent most failed renders, and four tested examples (narrated reel from photos, template with variables, slideshow from a list, clip with webhook delivery);
+- templates, batches and handing the video to n8n, Make or Zapier.
+
+It works with or without the MCP server: without it, the agent calls the REST API with the key in `JSON2VIDEO_API_KEY`.
+
+Install it:
+
+- **Claude Code plugin:** included. Installing the plugin above gives you the MCP server and the skill.
+- **Any agent** (Claude Code, Codex, Cursor, Gemini CLI, OpenCode…), with the [skills CLI](https://skills.sh):
+
+  ```bash
+  npx skills add JSON2Video/json2video-mcp
+  ```
+- **OpenClaw:** `clawhub install json2video`
+- **By hand:** copy the `skills/json2video` folder into your agent's skills folder (for Claude Code, `.claude/skills/` in your project or `~/.claude/skills/`).
 
 ## What runs on your machine (local server)
 
