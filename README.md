@@ -151,9 +151,14 @@ Restart your client after saving. Full instructions for every editor: [MCP serve
 
 | Tool | What it does |
 |---|---|
+| `create_reel` | Make a short narrated video (a reel) from an idea or a script in one call. It first answers the credits; it runs after the user agrees. |
 | `render_video` | Render a video from a movie JSON or from a template with variables. Returns the video URL. |
-| `check_status` | Check the rendering status of a video project. |
+| `check_status` | Check the rendering status of a video project or a reel. |
 | `validate_movie` | Validate a movie JSON without rendering it. |
+| `estimate_credits` | Estimate the credits a movie will use, and whether the account can render it, without rendering. |
+| `preview_video` | Show a quick preview of a movie before rendering it (no credits used). |
+| `show_video` | Show a finished video in the chat. |
+| `show_templates` | Show templates with their thumbnails and previews in the chat. |
 | `list_templates` | List the templates in your account. |
 | `list_featured_templates` | List the templates in the public template library. |
 | `get_template` | Get a template's variables or its full source. |
@@ -171,7 +176,8 @@ Restart your client after saving. Full instructions for every editor: [MCP serve
 
 [`skills/json2video`](skills/json2video/SKILL.md) is an [Agent Skill](https://agentskills.io): a `SKILL.md` plus reference files that your agent loads when a task involves making a video. It covers:
 
-- when JSON2Video is the right tool, and when Remotion, HyperFrames, FFmpeg or a video host fit better;
+- what one JSON2Video account gives the agent (voice-over, subtitles, pictures, cloud render), compared with building the video yourself;
+- a narrated reel from an idea or a script in one call (`create_reel`, `json2video reel` or `POST /v2/reels`);
 - how to connect (MCP server, CLI or plain HTTP) and the write → validate → render → deliver workflow;
 - the movie JSON rules that prevent most failed renders, and four tested examples (narrated reel from photos, template with variables, slideshow from a list, clip with webhook delivery);
 - templates, batches and handing the video to n8n, Make or Zapier.

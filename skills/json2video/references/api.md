@@ -71,7 +71,36 @@ while :; do
 done
 ```
 
-## Errors that matter
+## Make a reel (one call, no movie JSON)
+
+```bash
+curl -s -X POST https://api.json2video.com/v2/reels \
+  -H "x-api-key: $JSON2VIDEO_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{ "type": "photo", "idea": "Three habits that help you fall asleep faster",
+        "format": "vertical", "length": 30, "client_request_id": "sleep-habits-1" }'
+```
+
+The answer comes at once with `reel.id` (`r_…`) and `status: "running"`. Then:
+
+- `GET /v2/reels/{id}` every 5–10 seconds (30 for a motion reel) until `status` is `done` or `error`, or set
+  `"webhook": "https://…"` in the request. A photo reel takes about a minute and a half.
+- The video is in `reel.video.url` (and `download_url`). The links are valid for an hour: get the reel again for
+  new ones. The reel and its files are kept 30 days.
+- `"dry_run": true` answers the price and the estimated length without running or charging anything. Call it
+  first and tell the user the price.
+- `client_request_id`: the same id within 24 hours returns the same reel and charges nothing again.
+- `"until": "script"` stops after the script, for free. `PATCH /v2/reels/{id}` changes lines,
+  `POST /v2/reels/{id}/revise` asks for another script in words (`{ "feedback": "Make it funnier" }`), and
+  `POST /v2/reels/{id}/continue` with `{ "until": "export" }` makes the rest and charges then.
+- `GET /v2/reels/options` lists the languages, voices, styles, music tracks and subtitle styles.
+
+Reel errors worth knowing: `402 insufficient_credits` (the answer says the balance), `403 paid_only` (a motion
+reel from a free account), `422 script_too_long` (over 90 s, or over 60 s on a free account), `429
+too_many_reels` or `daily_limit` (wait; `next_at` says when). Full reference:
+https://json2video.com/docs/v2/reference/api-endpoints/reels-create.md
+
+## Errors that matter (movies)
 
 | Response | Meaning | What to do |
 |---|---|---|

@@ -40,6 +40,11 @@ RSS…). The node returns the movie with its `url`; send it on to YouTube, Drive
 works as an n8n AI Agent tool. Guide: https://json2video.com/docs/v2/guides/no-code/n8n/end-to-end. Ready-made
 "one row, one video" kits: https://json2video.com/docs/v2/guides/no-code/starter-kits.
 
+For a narrated reel from an idea or a script, no template is needed: the n8n node (version 1.1.0 or later) has
+a **Reel** resource, operation **Create and Wait**, that returns the finished reel. One row of a sheet, one
+reel. Guide: https://json2video.com/docs/v2/guides/no-code/n8n/reels. Other tools call `POST /v2/reels` with
+an HTTP step (see `api.md`), with the row's id in `client_request_id` so a retry never makes the same reel twice.
+
 **Make** (official JSON2Video app): **Create a Movie** module (from a template, with the variables mapped from the
 trigger) → **Wait for a Movie to Render** → next modules use `url`. Guide:
 https://json2video.com/docs/v2/guides/no-code/makecom/end-to-end.
